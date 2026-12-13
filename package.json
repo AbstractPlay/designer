@@ -1,7 +1,7 @@
 {
   "name": "abstractplay-designer",
   "private": true,
-  "version": "1.10.1",
+  "version": "1.11.0",
   "type": "module",
   "scripts": {
     "dev": "set NODE_ENV=development && vite",
@@ -35,7 +35,7 @@
     "vite": "^4.4.5"
   },
   "dependencies": {
-    "@abstractplay/renderer": "1.0.0-ci-41216784103.0",
+    "@abstractplay/renderer": "1.0.0-ci-49016953854.0",
     "@randsum/roller": "^4.0.0",
     "@types/html2canvas": "^0.5.35",
     "@zerodevx/svelte-toast": "^0.9.6",
@@ -48,7 +48,7 @@
     "svelte-awesome-color-picker": "^3.1.4"
   },
   "overrides": {
-    "@abstractplay/renderer": "1.0.0-ci-41216784103.0",
+    "@abstractplay/renderer": "1.0.0-ci-49016953854.0",
     "esbuild": "0.21.5"
   }
 }

@@ -1,6 +1,7 @@
 <script lang="ts">
     import {
         state,
+        type BasicBoardModifed,
         type RenderRepModified,
         type SupportedBoards,
     } from "#/stores/writeState";
@@ -8,6 +9,7 @@
     import { rendererOptions } from "#/stores/writeRendererOptions";
     import { render as APRender } from "@abstractplay/renderer";
     import type { IRenderOptions } from "@abstractplay/renderer";
+    import type { APRenderRep } from "@abstractplay/renderer";
     import type { BoardBasic } from "@abstractplay/renderer/build/schemas/schema";
     import { onMount } from "svelte";
     import ColorPicker from "svelte-awesome-color-picker";
@@ -94,6 +96,18 @@
         ],
         ["hex-slanted", "A simple rectangle of hexes, slanted to the left"],
         [
+            "rhombille",
+            "Rhombille (tumbling-block) tiling on a hex-shaped patch (`minWidth` / `maxWidth`, like hex-of-hex). Supports half-board and alternating symmetry.",
+        ],
+        [
+            "rhombille-even",
+            "A rectangular rhombille field with even-row inset (like hex-even), sized with width and height.",
+        ],
+        [
+            "rhombille-odd",
+            "A rectangular rhombille field with odd-row inset (like hex-odd), sized with width and height.",
+        ],
+        [
             "hex-of-hex",
             "A hexagonally shaped board consisting of hex-shaped cells, pieces placed in the cells",
         ],
@@ -175,6 +189,7 @@
             $state.board.style.startsWith("hex-odd") ||
             $state.board.style.startsWith("hex-even") ||
             $state.board.style.startsWith("hex-slanted") ||
+            $state.board.style.startsWith("rhombille-") ||
             $state.board.style.startsWith("snubsquare") ||
             $state.board.style === "onyx" ||
             $state.board.style === "conhex-cells" ||
@@ -188,6 +203,7 @@
                 $state.board.style.startsWith("hex-odd") ||
                 $state.board.style.startsWith("hex-even") ||
                 $state.board.style.startsWith("hex-slanted") ||
+                $state.board.style.startsWith("rhombille-") ||
                 $state.board.style.startsWith("cairo") ||
                 $state.board.style.startsWith("snubsquare") ||
                 $state.board.style === "rect-of-tri"
@@ -218,10 +234,14 @@
             whichWidth = "abs";
         } else if (
             $state.board.style.startsWith("hex-of") ||
-            $state.board.style === "pyramid-hex"
+            $state.board.style === "pyramid-hex" ||
+            ($state.board.style as SupportedBoards) === "rhombille"
         ) {
             whichWidth = "minmax";
-            if ($state.board.style.startsWith("hex-of")) {
+            if (
+                $state.board.style.startsWith("hex-of") ||
+                ($state.board.style as SupportedBoards) === "rhombille"
+            ) {
                 canBlock = true;
                 canAlternate = true;
                 canHalf = true;
@@ -281,6 +301,7 @@
             $state.board.style.startsWith("hex-odd") ||
             $state.board.style.startsWith("hex-even") ||
             $state.board.style.startsWith("hex-slanted") ||
+            $state.board.style.startsWith("rhombille-") ||
             $state.board.style.startsWith("snubsquare") ||
             $state.board.style === "onyx" ||
             $state.board.style.startsWith("cairo")
@@ -331,14 +352,17 @@
                 height: 1,
             };
             symmetryLocked = false;
-        } else if ($state.board.style.startsWith("hex-of")) {
+        } else if (
+            $state.board.style.startsWith("hex-of") ||
+            ($state.board.style as SupportedBoards) === "rhombille"
+        ) {
             $state.board = {
-                style: $state.board.style,
+                style: $state.board.style as SupportedBoards,
                 minWidth: 4,
                 maxWidth: 7,
                 blocked: canBlock ? $state.board.blocked : undefined,
                 alternatingSymmetry: $state.board.alternatingSymmetry || false,
-            };
+            } as BasicBoardModifed;
         } else if ($state.board.style === "conhex-cells") {
             $state.board = {
                 style: $state.board.style,
@@ -464,7 +488,7 @@
                     previewDiv.innerHTML = null;
                     previewDiv.style.backgroundColor =
                         $colourContext.background;
-                    APRender(toRender, opts);
+                    APRender(toRender as APRenderRep, opts);
                 } catch (err) {
                     console.log(JSON.stringify(toRender));
                     console.log(err);

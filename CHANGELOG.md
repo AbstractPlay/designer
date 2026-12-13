@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.11.0] - 2026-12-13
+
+### Added
+
+-   Rhombille board styles (`rhombille`, `rhombille-even`, `rhombille-odd`) in the Board tab: hex-patch sizing and half/alternating options for `rhombille`; width/height for `-even` / `-odd` rectangular fields; cell blocking on all three.
+
 ## [1.10.1] - 2026-11-14
 
 ### Added
