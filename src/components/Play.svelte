@@ -9,13 +9,11 @@
     } from "#/stores/writeStack";
     import { peers } from "#/stores/writePeers";
     import { haveToken } from "#/stores/writeToken";
-    import { capQ } from "#/stores/writeCaptureQueue";
     import { render as APRender } from "@abstractplay/renderer";
     import type { IRenderOptions } from "@abstractplay/renderer";
-    import { toast } from "@zerodevx/svelte-toast";
     import { afterUpdate, onMount } from "svelte";
     import { customAlphabet } from "nanoid";
-    import html2canvas from "html2canvas";
+    import BoardCaptureToolbar from "./BoardCaptureToolbar.svelte";
     const nanoid = customAlphabet(
         "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ",
         5
@@ -457,35 +455,6 @@
                 <button
                     class="button apButton is-small"
                     on:click="{() => {
-                        const prev = previewDiv.style.boxShadow;
-                        previewDiv.style.boxShadow = 'none';
-                        html2canvas(previewDiv, {
-                            background: $colourContext.background,
-                            width: previewDiv.clientWidth,
-                            height: previewDiv.clientHeight,
-                        }).then(function (canvas) {
-                            capQ.update((val) => [...val, canvas.toDataURL()]);
-                            toast.push(
-                                `Frame captured (${$capQ.length} total)`
-                            );
-                            previewDiv.style.boxShadow = prev;
-                        });
-                    }}"
-                    ><span class="icon"
-                        ><i
-                            class="fa fa-camera"
-                            aria-hidden="true"
-                            title="Add board to capture queue"
-                        ></i></span
-                    ></button
-                >
-            </div>
-        </div>
-        <div class="level-item">
-            <div class="control">
-                <button
-                    class="button apButton is-small"
-                    on:click="{() => {
                         $state.pieces = null;
                         delete $state.board.markers;
                         $state = $state;
@@ -581,6 +550,10 @@
         </div>
     </div>
     <div class="play-board">
+        <BoardCaptureToolbar
+            previewDiv="{previewDiv}"
+            background="{$colourContext.background}"
+        />
         <div bind:this="{previewDiv}" class="box" id="captureSource"></div>
     </div>
 </div>

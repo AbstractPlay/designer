@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.12.0] - 2026-12-27
+
+### Added
+
+-   Play and Annotate tabs: toolbar above the board with camera (Animate capture queue), SVG download, and PNG export (6.5 in wide at 300 DPI, same font/asset inlining pipeline as AP Front); camera button tooltip describes the Animate queue.
+
 ## [1.11.0] - 2026-12-13
 
 ### Added
